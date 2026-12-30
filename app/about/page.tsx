@@ -114,7 +114,7 @@ export default function AboutPage() {
               <div className="mt-8 flex gap-3 text-sm">
                 <MapPin className="shrink-0 text-[#719a2a]" size={19} />
                 <span>
-                  <strong>Robotsaz Studio</strong>
+                  <strong>Robotsaz Workshop</strong>
                   <br />
                   {companyAddress}
                 </span>
