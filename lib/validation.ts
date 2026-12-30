@@ -6,9 +6,10 @@ export const loginSchema = z.object({
 });
 
 export const contactSchema = z.object({
-  name: z.string().min(2, "Please enter your name").max(80),
-  email: z.string().email("Enter a valid email address"),
-  message: z.string().min(12, "Tell us a little more about your project").max(2000),
+  name: z.string().trim().min(2, "Please enter your name").max(80),
+  email: z.string().trim().email("Enter a valid email address").max(254),
+  message: z.string().trim().min(12, "Tell us a little more about your project").max(2000),
+  website: z.string().max(0).optional(),
 });
 
 export const projectSchema = z.object({

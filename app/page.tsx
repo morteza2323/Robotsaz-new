@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,22 +18,23 @@ import { getFeaturedProjects } from "@/lib/projects";
 import { CustomPartForm } from "@/components/custom-part-form";
 import Image from "next/image";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 export const dynamic = "force-dynamic";
 
 const advantages = [
   [
-    "One capable team",
-    "From CAD to installation, a connected team takes ownership of the entire job.",
+    "Engineering & Design",
+    "Custom mechanism design, motion analysis and CAD modelling.",
     Boxes,
   ],
   [
-    "Built for real work",
-    "We choose materials and methods around performance, serviceability, and people.",
+    "Manufacturing & Integration",
+    "Functional 3D printing, component fabrication and assembly.",
     ShieldCheck,
   ],
   [
-    "Fast where it matters",
-    "Clear decisions, rapid prototyping, and direct communication keep projects moving.",
+    "Testing & Validation",
+    "Prototype testing and practical refinement of mechanical systems.",
     Clock3,
   ],
 ];
@@ -66,25 +68,26 @@ export default async function HomePage() {
           <div className="max-w-4xl">
             <Reveal>
               <p className="eyebrow !text-[#c7f36b]">
-                Industrial ingenuity, made tangible
+                Mechanical Design &amp; Advanced Prototyping
               </p>
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="display mt-6">
-                Built for
+                Mechanism Design
                 <br />
-                <span className="text-[#c7f36b]">what is next.</span>
+                <span className="text-[#c7f36b]">&amp; Functional 3D Printing</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-7 max-w-xl text-lg leading-8 text-[#d7e0db]">
-                Robotsaz creates the machinery, systems, prototypes, and
-                production tools that carry ambitious ideas into the real world.
+                ROBOTSAZ specializes in <strong>custom mechanism design and functional 3D printing</strong>.
+                We transform ideas into CAD models, precision mechanical assemblies and working prototypes.
+                Our experience in robotics and industrial automation supports practical, manufacturable designs.
               </p>
             </Reveal>
             <Reveal delay={0.24} className="mt-8 flex flex-wrap gap-3">
-              <Link href="/projects/industry" className="button button-primary">
-                Explore our work <ArrowRight size={17} />
+              <Link href="/projects/3d-printing" className="button button-primary">
+                Explore Mechanism Projects <ArrowRight size={17} />
               </Link>
               <Link
                 href="#custom-part-request"
@@ -96,45 +99,11 @@ export default async function HomePage() {
           </div>
           <div className="absolute bottom-7 right-0 hidden text-right md:block">
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#c7f36b]">
-              Independent. Precise. Practical.
+              Design. Prototype. Validate.
             </p>
             <p className="mt-2 text-sm text-[#c3d0c8]">
-              Fabrication + additive manufacturing
+              Mechanism design + functional 3D printing
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-18 md:py-28">
-        <div className="container">
-          <Reveal>
-            <div className="flex flex-col gap-5 border-b border-[#d5dad2] pb-8 md:flex-row md:items-end md:justify-between">
-              <SectionHeading
-                eyebrow="Selected industrial work"
-                title={
-                  <>
-                    Systems that{" "}
-                    <em className="not-italic text-[#719a2a]">
-                      earn their place.
-                    </em>
-                  </>
-                }
-              >
-                <p>
-                  Designed for demanding environments, then made with a clear
-                  eye on the details that keep operations moving.
-                </p>
-              </SectionHeading>
-              <Link
-                href="/projects/industry"
-                className="button button-ghost w-fit"
-              >
-                View all industry projects <MoveUpRight size={16} />
-              </Link>
-            </div>
-          </Reveal>
-          <div className="mt-8">
-            <ProjectSlider projects={industry} />
           </div>
         </div>
       </section>
@@ -147,15 +116,14 @@ export default async function HomePage() {
                 eyebrow="Additive manufacturing"
                 title={
                   <>
-                    Make the{" "}
-                    <em className="not-italic text-[#719a2a]">impossible</em>{" "}
-                    useful.
+                    Custom Mechanism Design &amp;{" "}
+                    <em className="not-italic text-[#719a2a]">3D Printing</em>
                   </>
                 }
               >
                 <p>
-                  From one-off concept models to robust production fixtures, we
-                  print parts that move your thinking forward.
+                  From mechanical concepts and CAD models to working 3D-printed mechanisms,
+                  we design, prototype and refine components for real-world motion and function.
                 </p>
               </SectionHeading>
               <Link
@@ -172,6 +140,38 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="py-18 md:py-28">
+        <div className="container">
+          <Reveal>
+            <div className="flex flex-col gap-5 border-b border-[#d5dad2] pb-8 md:flex-row md:items-end md:justify-between">
+              <SectionHeading
+                eyebrow="Selected industrial work"
+                title={
+                  <>
+                    Industrial Systems &amp;{" "}
+                    <em className="not-italic text-[#719a2a]">Automation</em>
+                  </>
+                }
+              >
+                <p>
+                  We design and manufacture practical engineering solutions for industrial
+                  processes, material handling and wastewater treatment.
+                </p>
+              </SectionHeading>
+              <Link
+                href="/projects/industry"
+                className="button button-ghost w-fit"
+              >
+                View all industry projects <MoveUpRight size={16} />
+              </Link>
+            </div>
+          </Reveal>
+          <div className="mt-8">
+            <ProjectSlider projects={industry} />
+          </div>
+        </div>
+      </section>
+
       <section className="container py-18 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
           <Reveal>
@@ -179,15 +179,14 @@ export default async function HomePage() {
               eyebrow="How we work"
               title={
                 <>
-                  Good work starts with{" "}
-                  <em className="not-italic text-[#719a2a]">good questions.</em>
+                  From Concept to{" "}
+                  <em className="not-italic text-[#719a2a]">Implementation</em>
                 </>
               }
             >
               <p>
-                We listen closely, surface the essential constraints, then make
-                the path forward clear. It is a practical approach that delivers
-                more dependable results.
+                We define the required motion and function, develop the mechanical design,
+                and turn it into a physical prototype for evaluation and refinement.
               </p>
             </SectionHeading>
           </Reveal>
@@ -219,13 +218,13 @@ export default async function HomePage() {
       <section className="bg-[#10201e] py-18 text-white md:py-28">
         <div className="container grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
           <Reveal>
-            <p className="eyebrow !text-[#c7f36b]">Why trust us</p>
+            <p className="eyebrow !text-[#c7f36b]">Why Choose ROBOTSAZ?</p>
             <h2 className="heading mt-4 max-w-xl">
-              We take responsibility for the result, not just the work order.
+              Engineering Expertise. Proven Ingenuity.
             </h2>
             <p className="mt-6 max-w-xl leading-7 text-[#b9c8c0]">
-              Our clients choose us for the careful thinking before fabrication,
-              the craft during it, and the accountability after handover.
+              We combine multidisciplinary engineering experience with hands-on
+              manufacturing to develop reliable, practical solutions tailored to each application.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -255,17 +254,16 @@ export default async function HomePage() {
           <Reveal className="p-8 md:p-14">
             <p className="eyebrow">A short history</p>
             <h2 className="heading mt-4">
-              Made by people who care how things are made.
+              Decades of Engineering Innovation
             </h2>
             <p className="mt-6 body-copy">
-              Robotsaz began with a small workshop, a handful of tools, and a
-              belief that industrial work should be both intelligent and honest.
-              Today, we bring fabrication and additive manufacturing together to
-              solve the practical problems behind better products.
+              Built on nearly three decades of mechatronics and robotics experience,
+              ROBOTSAZ brings mechanical engineering, electronics and manufacturing
+              together to solve real industrial challenges.
             </p>
             <p className="mt-4 body-copy">
-              We are still hands-on. Still curious. And still happiest when a
-              difficult brief becomes a clean, lasting piece of work.
+              Our current focus is mechanism design, functional 3D printing and rapid prototyping,
+              backed by experience in custom machinery and industrial automation.
             </p>
             <Link href="/about" className="button button-dark mt-7">
               Our story <ArrowRight size={17} />
@@ -280,18 +278,18 @@ export default async function HomePage() {
           <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <p className="eyebrow !text-[#506927]">
-                Custom projects, welcome
+                Custom Projects
               </p>
               <h2 className="heading mt-4 max-w-2xl">
-                Have a difficult thing to make?
+                Let&apos;s Design Your Next Mechanism.
               </h2>
               <p className="mt-4 max-w-lg leading-7 text-[#263724]">
-                Tell us what needs to work better. We will help you find a
-                robust route from idea to finished project.
+                Share the motion you need, technical specifications, sketches or CAD files.
+                We will work with you to develop a suitable mechanical design and prototype.
               </p>
             </div>
             <Link href="/contact" className="button button-dark w-fit">
-              Talk to our team <ArrowRight size={17} />
+              Discuss Your Project <ArrowRight size={17} />
             </Link>
           </div>
         </div>

@@ -7,19 +7,19 @@ import { Providers } from "@/components/providers";
 export const metadata: Metadata = {
   metadataBase:new URL('https://www.robotsaz.com'),
   title: {
-    default: "Robotsaz | Built for what is next",
-    template: "%s | Robotsaz",
+    default: "ROBOTSAZ | Mechanism Design & Functional 3D Printing",
+    template: "%s | ROBOTSAZ",
   },
   description:
-    "Industrial fabrication and additive manufacturing for complex ideas.",
+    "Custom mechanism design, CAD modelling, functional 3D printing and rapid prototyping, backed by ROBOTSAZ robotics and industrial automation experience.",
   icons: { icon: "/site-logo.PNG" },
   openGraph: {
-    title: "Robotsaz | Robotics & Engineering",
+    title: "ROBOTSAZ | Mechanism Design & Functional 3D Printing",
     description:
-      "Robotics, industrial problem-solving, additive manufacturing and engineering solutions.",
+      "Custom mechanism design, motion systems, functional 3D printing and rapid prototyping from CAD concept to working assembly.",
 
     url: "https://www.robotsaz.com",
-    siteName: "Robotsaz",
+    siteName: "ROBOTSAZ",
 
     images: [
       {

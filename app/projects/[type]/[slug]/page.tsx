@@ -23,7 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { type, slug } = await params;
   const kind = kindFromRoute(type);
   const project = kind ? await getProjectBySlug(kind, slug) : null;
-  return { title: project ? project.title : "Project not found" };
+  if (!project) return { title: "Project not found" };
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${type}/${project.slug}` },
+  };
 }
 
 export const dynamic = "force-dynamic";
@@ -60,19 +65,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
       <section className="border-y border-[#d5dad2] bg-white py-16 md:py-24">
         <div className="container grid gap-10 lg:grid-cols-[1fr_.8fr]">
-          <div className="prose-copy max-w-2xl"><p className="eyebrow !mb-5">Project brief</p><h2 className="heading !mb-7 text-[clamp(2rem,3.5vw,3.5rem)]">The work behind the result.</h2><p>{project.description}</p></div>
+          <div className="prose-copy max-w-2xl"><p className="eyebrow !mb-5">Project brief</p><h2 className="heading !mb-7 text-[clamp(2rem,3.5vw,3.5rem)]">Engineering Overview</h2><p>{project.description}</p></div>
           <aside className="rounded-2xl bg-[#10201e] p-7 text-white md:p-9">
-            <p className="text-xs font-bold uppercase tracking-[.15em] text-[#c7f36b]">Have a similar challenge?</p>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-[-.05em]">Let&apos;s make it work.</h2>
-            <p className="mt-4 text-sm leading-6 text-[#b8c6bf]">Send our projects team a note and we will get back to you with the next practical step.</p>
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-[#c7f36b]">Related Engineering Requirements?</p>
+            <h2 className="mt-4 text-2xl font-extrabold tracking-[-.05em]">Discuss Your Project</h2>
+            <p className="mt-4 text-sm leading-6 text-[#b8c6bf]">Contact our engineering team to discuss your application, specifications and project requirements.</p>
             <a className="button button-primary mt-7" href={`mailto:${contactEmail}?subject=${subject}`}><Mail size={16} /> Contact us about this project</a>
             <p className="mt-8 border-t border-white/15 pt-4 text-xs text-[#a8b8af]">Published {formatDate(project.createdAt)}</p>
           </aside>
         </div>
       </section>
-      {galleryImages.length > 0 && <section className="container py-16 md:py-24"><div className="max-w-2xl"><p className="eyebrow">Project gallery</p><h2 className="heading mt-4">More from the work.</h2><p className="mt-4 body-copy">Select an image for a full-resolution view and browse the gallery with the arrows.</p></div><ProjectGallery images={galleryImages} title={project.title} /></section>}
-      {project.videos.length > 0 && <section className="container py-16 md:py-24"><div className="max-w-2xl"><p className="eyebrow">Project videos</p><h2 className="heading mt-4">See the work in motion.</h2><p className="mt-4 body-copy">A closer look at the process and finished result.</p></div><ProjectVideos videos={project.videos} projectId={project.id} /></section>}
-      {related.length > 0 && <section className="container py-16 md:py-24"><div className="flex items-end justify-between gap-4"><div><p className="eyebrow">More work</p><h2 className="heading mt-4">Keep exploring.</h2></div><Link href={listPath} className="button button-ghost hidden sm:inline-flex">All projects <ArrowRight size={16} /></Link></div><div className="mt-8 grid gap-5 md:grid-cols-3">{related.map((item) => <ProjectCard key={item.id} project={item} />)}</div></section>}
+      {galleryImages.length > 0 && <section className="container py-16 md:py-24"><div className="max-w-2xl"><p className="eyebrow">Project gallery</p><h2 className="heading mt-4">Project Images</h2><p className="mt-4 body-copy">Select an image for a full-resolution view and browse the gallery with the arrows.</p></div><ProjectGallery images={galleryImages} title={project.title} /></section>}
+      {project.videos.length > 0 && <section className="container py-16 md:py-24"><div className="max-w-2xl"><p className="eyebrow">Project videos</p><h2 className="heading mt-4">Project Demonstrations</h2><p className="mt-4 body-copy">A closer look at the process and finished result.</p></div><ProjectVideos videos={project.videos} projectId={project.id} /></section>}
+      {related.length > 0 && <section className="container py-16 md:py-24"><div className="flex items-end justify-between gap-4"><div><p className="eyebrow">More work</p><h2 className="heading mt-4">Related Projects</h2></div><Link href={listPath} className="button button-ghost hidden sm:inline-flex">All projects <ArrowRight size={16} /></Link></div><div className="mt-8 grid gap-5 md:grid-cols-3">{related.map((item) => <ProjectCard key={item.id} project={item} />)}</div></section>}
     </>
   );
 }

@@ -45,4 +45,16 @@ Make sure the bucket permits public reads for uploaded project images. The acces
 
 Projects, customer contact details, request descriptions, attachment metadata, and four-digit order numbers are stored exclusively in PostgreSQL. Uploaded files remain in private object storage; only their metadata and storage keys are stored in PostgreSQL. Database-backed pages query PostgreSQL at request time and do not use JSON snapshots or migration fallbacks.
 
-`/api/contact` validates and rate-limits submissions and returns a success response. Connect a transactional email provider such as Resend or Postmark in that route before using it for live customer enquiries.
+### Contact enquiries (required migration)
+
+Before deploying the contact form update, run the additive migration `db/migrations/001_contact_enquiries.sql` against the same PostgreSQL database used by `DATABASE_URL`. It creates a new contact enquiries table and index without changing projects or custom part requests. It is safe to run again if already applied.
+
+Use the database console to run the SQL, or from the project root with `DATABASE_URL` configured in your environment:
+
+```bash
+node scripts/migrate-contact-enquiries.mjs
+```
+
+If your development database connection is in `.env.local`, Node.js 20.6 or newer can load it with `node --env-file=.env.local scripts/migrate-contact-enquiries.mjs`. Keep the connection string private, ensure it points to the intended database, and run production migrations against the production database before deploying.
+
+`/api/contact` validates and rate-limits submissions, saves them to PostgreSQL, and reports success only after insertion succeeds. The existing authenticated `/dashboard` shows the newest contact enquiries, paginated and with email reply links. Enquiries are stored in the database; no automatic email notification is sent. Check the dashboard regularly. No historical enquiries can be recovered from the former placeholder endpoint.

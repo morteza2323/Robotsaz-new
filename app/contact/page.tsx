@@ -4,7 +4,11 @@ import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { getSiteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact Our Engineering Team",
+  description: "Discuss custom mechanism design, CAD modelling, functional 3D printing, rapid prototyping and industrial engineering projects with ROBOTSAZ.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   const { contactEmail, contactPhone, contactPhoneHref, companyAddress, businessHours } = getSiteConfig();
@@ -14,8 +18,8 @@ export default function ContactPage() {
       <section className="container py-16 md:py-24">
         <Reveal>
           <p className="eyebrow">Contact us</p>
-          <h1 className="display mt-5 max-w-4xl">Start with a <span className="text-[#719a2a]">good conversation.</span></h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#61706b]">Tell us what you are trying to make, improve, or solve. We will connect you with the right person on our team.</p>
+          <h1 className="display mt-5 max-w-4xl">Discuss Your <span className="text-[#719a2a]">Engineering Requirements</span></h1>
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#61706b]">Contact ROBOTSAZ to discuss your mechanism design, functional prototype, custom 3D printing or industrial engineering project.</p>
         </Reveal>
       </section>
       <section className="container pb-16 md:pb-24">

@@ -4,22 +4,26 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { getSiteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "About us" };
+export const metadata: Metadata = {
+  title: "About Our Engineering & Robotics Company",
+  description: "Founded in 2006, ROBOTSAZ has experience in robotics and industrial engineering and now focuses on mechanism design, precision CAD modelling and functional 3D printing.",
+  alternates: { canonical: "/about" },
+};
 
 const strengths = [
   [
-    "Craft with context",
-    "Every decision is grounded in the physical world: the workspace, the material, and the people using it.",
+    "Application-Focused Design",
+    "We consider operating conditions, materials, performance and the people using the equipment.",
     Award,
   ],
   [
-    "Open collaboration",
-    "You will always know where the project stands, what is changing, and why.",
+    "Technical Collaboration",
+    "We communicate project requirements, progress and design decisions clearly.",
     Sparkles,
   ],
   [
-    "Designed to last",
-    "We favour clear details, dependable materials, and solutions that remain serviceable over time.",
+    "Reliability & Serviceability",
+    "We prioritize dependable materials, sound engineering and serviceable designs.",
     ShieldCheck,
   ],
 ];
@@ -32,13 +36,12 @@ export default function AboutPage() {
         <Reveal>
           <p className="eyebrow">About Robotsaz</p>
           <h1 className="display mt-5 max-w-5xl">
-            A more thoughtful kind of{" "}
-            <span className="text-[#719a2a]">industrial partner.</span>
+            An Engineering Partner{" "}
+            <span className="text-[#719a2a]">from Concept to Completion</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-[#61706b]">
-            We combine practical engineering with a maker&apos;s instinct for
-            detail, creating machinery, systems, and prototypes that work hard
-            and feel right.
+            Founded in 2006, ROBOTSAZ brings decades of robotics and industrial
+            engineering experience to <strong>mechanism design, precision CAD modelling and functional 3D printing</strong>.
           </p>
         </Reveal>
       </section>
@@ -54,24 +57,21 @@ export default function AboutPage() {
           <Reveal delay={0.1}>
             <p className="eyebrow !text-[#c7f36b]">Our history</p>
             <h2 className="heading mt-4">
-              Started small. Kept the standards high.
+              Our Engineering Journey
             </h2>
             <div className="mt-6 max-w-xl space-y-4 leading-7 text-[#bdcac3]">
               <p>
-                Robotsaz started as a close-knit team taking on the complex
-                fabrication work that other shops avoided. Our earliest projects
-                taught us to be rigorous, resourceful, and plain-spoken with
-                clients.
+                ROBOTSAZ was established to develop practical solutions to complex
+                industrial engineering challenges.
               </p>
               <p>
-                As customer needs evolved, we added digital design and additive
-                manufacturing to our workshop capabilities. That lets us bridge
-                rapid iteration and robust industrial delivery under one roof.
+                As our capabilities evolved, we added digital design and additive
+                manufacturing to connect rapid prototyping with industrial fabrication.
               </p>
               <p>
-                Today, our work reaches manufacturing floors, product teams, and
-                innovators who need a partner that understands both the drawing
-                and the workbench.
+                Today, our primary focus is designing functional mechanisms and translating
+                them into physical prototypes through additive manufacturing. Our earlier
+                industrial and robotics projects underpin that mechanical engineering expertise.
               </p>
             </div>
           </Reveal>
@@ -80,7 +80,7 @@ export default function AboutPage() {
       <section className="container py-16 md:py-24">
         <SectionHeading
           eyebrow="Our principles"
-          title="Useful by design. Reliable by nature."
+          title="Our Engineering Principles"
         />
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {strengths.map(([title, text, Icon], index) => {
@@ -106,11 +106,10 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-[.9fr_1.1fr]">
             <div className="p-8 md:p-12">
               <p className="eyebrow">Find us</p>
-              <h2 className="heading mt-4">Come and see how we work.</h2>
+              <h2 className="heading mt-4">Visit Our Workshop</h2>
               <p className="mt-5 body-copy">
-                Our workshop is set up for design reviews, project
-                walk-throughs, and honest conversations about what it will take
-                to make something well.
+                Contact us to arrange a visit, discuss technical requirements
+                or review a project at our workshop.
               </p>
               <div className="mt-8 flex gap-3 text-sm">
                 <MapPin className="shrink-0 text-[#719a2a]" size={19} />
